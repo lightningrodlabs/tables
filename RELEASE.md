@@ -16,19 +16,26 @@ and 0.6 and 0.7 agents form disjoint networks. Tables created on the 0.6 line
 **Import Boards** buttons (`ui/src/export.ts`, `ui/src/AboutDialog.svelte`) to
 carry table and view contents over; there is also per-table CSV import.
 
+DNA version 0.12.0 (Holochain 0.7.1, syn 0.701.1, profiles 0.702.0) is again a
+new network. Holochain 0.7.1 changed the capability-grant format, and 0.7.0 and
+0.7.1 conductors cannot gossip. This line cannot see tables from the 0.11.x line
+(`happ-v0.11.0`), so a group has to upgrade together. It needs Moss 0.16.0-rc.1
+or later. Move tables from 0.11.x with the About dialog's **Export All** on the
+0.11.x install, then **Import from json** on the 0.12.x one.
+
 ## Version lines
 
 | line | Holochain | curation `versionBranch` |
 |---|---|---|
 | `0.10.x` (published up to `0.10.9`) | 0.6 | `0.10.x` on the 0.15 list |
-| **`0.11.x`** (this branch, from `0.11.0`) | **0.7** | **`0.11.x`** on the 0.16 list |
+| `0.11.x` (`0.11.0`) | 0.7.0 | `0.11.x` on the 0.16 list, superseded by `0.12.x` |
+| **`0.12.x`** (this branch, from `0.12.0`) | **0.7.1** | **`0.12.x`** on the 0.16 list |
 
-**Tag namespace — checked, clear.** This repo carries an old tag line
+**Tag namespace.** This repo carries an old tag line
 (`v0.0.1-alpha` … `v0.0.7`, `v0.10-dev.0`, `v0.10.1` … `v0.10.9`, plus
-`weave-rc`). The highest is `v0.10.9`, so **no `v0.11.*` tag exists** and
-`npm run release:webhapp`'s `git tag v$APP_VER` scheme is free for the whole
-`0.11.x` line. Run `git fetch --tags` before releasing if this checkout may be
-missing remote tags.
+`weave-rc`) and the `0.11.x` line's tags. Check that no `v0.12.*` tag exists
+before the first `0.12.x` release. Run `git fetch --tags` before releasing if
+this checkout may be missing remote tags.
 
 ## Why the happ is frozen (never rebuilt)
 
@@ -73,11 +80,11 @@ bumping `dnaVersion` in `ui/package.json`, updating `.happ-version`, and writing
 the new sha into `.happ-sha256`.
 
 **The hdk / hdi versions are part of the frozen line.** `Cargo.toml` pins
-`hdi = "=0.8.0"` / `hdk = "=0.7.0"`, but those `[workspace.dependencies]` entries
+`hdi = "=0.8.1"` / `hdk = "=0.7.1"`, but those `[workspace.dependencies]` entries
 are documentation only — no crate here writes `hdk = { workspace = true }`, since
 every zome `src/lib.rs` is a one-line `extern crate` re-export. What actually
 holds the line is **`Cargo.lock` plus the two zome git tags**
-(`holochain-open-dev/profiles v0.701.0`, `holochain-apps/syn v0.700.1`). Do not
+(`holochain-open-dev/profiles v0.702.0`, `holochain-apps/syn v0.701.1`). Do not
 run `cargo update` on this branch, and never bump hdk/hdi — not even for a 0.7.x
 patch.
 
@@ -117,7 +124,7 @@ The workflow run summary (and the release body) contains:
 ```
 
 Add a new `versions[]` entry for `datatub` in the 0.16 curation list
-(`versionBranch: "0.11.x"`) with the new `version`, the release's
+(`versionBranch: "0.12.x"`) with the new `version`, the release's
 `tables.webhapp` `url`, and these hashes. Because `happSha256` is unchanged
 within a line, Moss treats it as an in-place upgrade on the same network. To get
 the hashes for an artifact locally: `npm run weave-hash`.
