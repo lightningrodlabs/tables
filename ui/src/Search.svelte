@@ -13,6 +13,7 @@
     import type { BoardState, BoardStateData, Uuid } from "./board";
     import type { MirrorState, MirrorStateData } from "./mirror";
     import type { TablesStore } from "./store";
+    import { searchItems, type SearchableItem } from "./tableSearch";
 
 
     type FoundCard = {
@@ -47,26 +48,19 @@
 
         showSearchResults = true
         if (text != "") {
-            const searchText = text.toLocaleLowerCase()
             const allMirrors = await toPromise(store.mirrorList.allMirrors)
             const allTables = await toPromise(store.boardList.allBoards)
-            const allMirrorsArray = Array.from(allMirrors.entries());
-            const allTablesArray = Array.from(allTables.entries());
-            
-            // Search tables
-            for (const [hash, asyncBoardData] of allTablesArray) {
-                const state = asyncBoardData.latestState
-
-                if (state.name.toLocaleLowerCase().includes(searchText) 
-                    ) fb.push({hash,state:state})
+            const items: Array<SearchableItem<EntryHash>> = []
+            for (const [hash, { latestState }] of allTables.entries()) {
+                if (latestState) items.push({ hash, assetType: 'Table', state: latestState })
             }
-            
-            // Search mirrors/views
-            for (const [hash, asyncMirrorData] of allMirrorsArray) {
-                const state = asyncMirrorData.latestState
-
-                if (state.name.toLocaleLowerCase().includes(searchText) 
-                    ) fm.push({hash,state:state})
+            for (const [hash, { latestState }] of allMirrors.entries()) {
+                if (latestState) items.push({ hash, assetType: 'View', state: latestState })
+            }
+            // Same matching as Moss search: names and user-written text.
+            for (const found of searchItems(items, text, 0)) {
+                if (found.assetType == 'Table') fb.push({ hash: found.hash, state: allTables.get(found.hash).latestState })
+                else fm.push({ hash: found.hash, state: allMirrors.get(found.hash).latestState })
             }
         }
         foundBoards = fb

@@ -2,7 +2,8 @@
     import Toolbar from './Toolbar.svelte'
     import TablePane from './TablePane.svelte'
     import { TablesStore } from './store'
-    import { setContext } from 'svelte';
+    import { onDestroy, setContext } from 'svelte';
+    import { setMainStore } from './tableSource';
     import type { AppClient } from '@holochain/client';
     import type { SynStore } from '@holochain-syn/store';
     import type { ProfilesStore } from "@holochain-open-dev/profiles";
@@ -27,6 +28,10 @@
       roleName,
     );
     let synStore: SynStore = store.synStore
+
+    // Moss search in this window reuses the tables and views loaded here.
+    setMainStore(store, roleName)
+    onDestroy(() => setMainStore(undefined))
 
     $: activeBoardHash = store.boardList.activeBoardHash
     $: activeMirrorHash = store.mirrorList.activeMirrorHash

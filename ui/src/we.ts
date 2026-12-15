@@ -1,12 +1,11 @@
 import { DocumentStore, SynClient, SynStore, WorkspaceStore } from '@holochain-syn/core';
 import type { BoardEphemeralState, BoardState } from './board';
-import type { MirrorEphemeralState, MirrorState } from './mirror';
-import { asyncDerived, pipe, sliceAndJoin, toPromise } from '@holochain-open-dev/stores';
-import { BoardType } from './boardList';
-import { MirrorType } from './mirrorList';
-import type { AppletHash, AppletServices, AssetInfo, WAL, WeaveServices, RecordInfo } from '@theweave/api';
+import { toPromise } from '@holochain-open-dev/stores';
+import type { AppletHash, AppletServices, AssetInfo, WAL, WeaveServices, RecordInfo, SearchHit, SearchOptions } from '@theweave/api';
 import { getMyDna } from './util';
-import { LazyHoloHashMap, type AppClient } from '@holochain/client';
+import type { AppClient } from '@holochain/client';
+import { searchHits, searchItems } from './tableSearch';
+import { itemSource } from './tableSource';
 
 const ROLE_NAME = "tables"
 const ZOME_NAME = "syn"
@@ -90,78 +89,21 @@ export const appletServices: AppletServices = {
       weServices: WeaveServices,
       searchFilter: string
     ): Promise<Array<WAL>> => {
-        const synClient = new SynClient(appletClient, ROLE_NAME, ZOME_NAME);
-        const synStore = new SynStore(synClient, true);
-        const boardHashes = asyncDerived(synStore.documentsByTag.get(BoardType.active),x=>Array.from(x.keys()))
-      const viewHashes = asyncDerived(synStore.documentsByTag.get(MirrorType.active),x=>Array.from(x.keys()))
-            
-      const boardData = new LazyHoloHashMap( documentHash => {
-            const docStore = synStore.documents.get(documentHash)
-    
-            const workspace = pipe(docStore.allWorkspaces,
-                workspaces => {
-                    return new WorkspaceStore(docStore, Array.from(workspaces.keys())[0])
-                }
-            ) 
-            const latestState = pipe(workspace, 
-                w => w.latestState
-                )
-            return latestState
-        })
-
-            const viewData = new LazyHoloHashMap( documentHash => {
-              const docStore = synStore.documents.get(documentHash)
-
-              const workspace = pipe(docStore.allWorkspaces,
-                workspaces => {
-                  return new WorkspaceStore(docStore, Array.from(workspaces.keys())[0])
-                }
-              )
-              const latestState = pipe(workspace,
-                w => w.latestState
-              )
-              return latestState
-            })
-    
-        const allBoardsAsync = pipe(boardHashes,
-            docHashes => sliceAndJoin(boardData, docHashes)
-        )
-            const allViewsAsync = pipe(viewHashes,
-              docHashes => sliceAndJoin(viewData, docHashes)
-            )
-
-        const allBoards = Array.from((await toPromise(allBoardsAsync)).entries())
-            const allViews = Array.from((await toPromise(allViewsAsync)).entries())
+        const items = await itemSource(appletClient, ROLE_NAME).allItems()
         const dnaHash = await getMyDna(ROLE_NAME, appletClient)
-        const searchText = searchFilter.toLowerCase()
-
-            let hrls: Array<WAL> = allBoards
-            .filter((r) => !!r)
-            .filter((r) => {
-                const state = r[1] as BoardState
-                return state.name.toLowerCase().includes(searchText)
-            })
-              .map((r) => ({ hrl: [dnaHash, r![0]], context: { assetType: "Table" } }));
-
-            hrls = hrls.concat(allViews
-              .filter((r) => !!r)
-              .filter((r) => {
-                const state = r[1] as MirrorState
-                return state.name.toLowerCase().includes(searchText)
-              })
-              .map((r) => ({ hrl: [dnaHash, r![0]], context: { assetType: "View" } })));
-        // for (const r of allBoards.filter((r) => !!r)) {
-        //   const state: BoardState = r[1]
-        //   for (const card of state.cards) {
-        //     if (card.props.title.toLowerCase().includes(searchText) || 
-        //         card.props.description.toLowerCase().includes(searchText) ||
-        //         Object.values(card.comments).find(c=>c.text.includes(searchText))
-        //         ) {
-        //         hrls.push({ hrl: [dnaHash, r![0]], context: card.id })
-        //       }
-        //   }
-        // }
-        return hrls
+        return searchItems(items, searchFilter, 0)
+            .map(({ hash, assetType }) => ({ hrl: [dnaHash, hash], context: { assetType } }))
+    },
+    searchAssets: async (
+      appletClient: AppClient,
+      appletHash: AppletHash,
+      weaveServices: WeaveServices,
+      searchFilter: string,
+      options: SearchOptions,
+    ): Promise<Array<SearchHit>> => {
+        const items = await itemSource(appletClient, ROLE_NAME).allItems()
+        const dnaHash = await getMyDna(ROLE_NAME, appletClient)
+        return searchHits(items, searchFilter, options, dnaHash, { Table: TABLE_ICON_SRC, View: VIEW_ICON_SRC })
     },
 };
   
