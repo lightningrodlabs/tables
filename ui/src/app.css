@@ -64,7 +64,7 @@ html, body {
   letter-spacing: -.008rem;
   font-size: 14px;
   line-height: 1.5;
-  color: rgba(35, 32, 74, 1.0);
+  color: var(--sl-color-neutral-900, rgba(35, 32, 74, 1.0));
   padding: 0px;
   height: 100%;
   overflow: hidden; /* In general, it's a good idea to have the body take up the full viewport height and have a fixed layout with no scrollbar. Then, you can have a scrollable inner container like .pane-content to handle the overflow of the content. This approach helps keep the page structure clean and allows you to control the scrolling behavior more effectively. */
@@ -97,14 +97,14 @@ button {
 input, button, select {
   font-family: inherit;
   font-size: inherit;
-  background-color: rgb(225, 225, 225);
+  background-color: var(--sl-color-neutral-100, rgb(225, 225, 225));
   border: none;
   padding: 4px 8px;
-  color: rgb(10, 33, 57)
+  color: var(--sl-color-neutral-900, rgb(10, 33, 57))
 }
 
 input:hover, button:hover, select:hover {
-  background-color: rgb(204, 204, 204);
+  background-color: var(--sl-color-neutral-200, rgb(204, 204, 204));
 }
   
 .container {
@@ -115,14 +115,14 @@ input:hover, button:hover, select:hover {
 
 /* Color Variables */
 body {
-  --primary-color: #5356fe;
-  --secondary-color: #005eff;
-  --bg-color: #F5F5F5;
+  --primary-color: var(--sl-color-primary-600, #5356fe);
+  --secondary-color: var(--sl-color-primary-600, #005eff);
+  --bg-color: var(--sl-color-neutral-50, #F5F5F5);
   --light-text-color: #FFF;
-  --dark-text-color: #333;
-  --border-color: #DDD;
+  --dark-text-color: var(--sl-color-neutral-900, #333);
+  --border-color: var(--sl-color-neutral-200, #DDD);
 
-  --sl-panel-background-color: #e1e1e1;;
+  --sl-panel-background-color: var(--sl-color-neutral-100, #e1e1e1);;
 
   /* Changes the primary theme color to purple using primitives */
   /* --sl-color-primary-50: #ed932c;
@@ -149,12 +149,12 @@ body {
 
 /*Now, let's style the bottom navigation.*/
 .nav {
-  background-color: #fff;
+  background-color: var(--sl-color-neutral-0, #fff);
   box-shadow: 0px -10px 15px rgba(0, 0, 0, .15);
   display: flex;
   justify-content: space-between;
   background-color: var(--primary-color);
-  background-color: #fff;
+  background-color: var(--sl-color-neutral-0, #fff);
   position: fixed;
   bottom: 0;
   left: 0;
@@ -163,7 +163,7 @@ body {
 }
 
 upload-files div {
-  border: 1px solid red;
+  border: 1px solid var(--sl-color-danger-600, red);
 }
 
 .nav-button {
@@ -181,7 +181,7 @@ upload-files div {
   padding: 5px;
   margin: 5px;
   background-color: transparent;
-  color: rgba(86, 94, 109, 1);
+  color: var(--sl-color-neutral-700, rgba(86, 94, 109, 1));
   transition: all .25s ease;
 }
 
@@ -217,7 +217,7 @@ upload-files div {
 .pane {
   padding: 0px;
   background-color: var(--bg-color);
-  background-color: #fff;
+  background-color: var(--sl-color-neutral-0, #fff);
   height: calc(100% - 60px); /* Subtract the height of the bottom navigation */
   display: flex;
   justify-content: flex-start;
@@ -243,12 +243,12 @@ upload-files div {
   display: flex;
   flex-direction: row;
   border-radius: 0px;
-  background-color: white;
+  background-color: var(--sl-color-neutral-0, white);
   box-shadow: 0px 10px 15px rgba(0, 0, 0, 0.15);
   align-items: stretch;
   max-width: 720px;
   margin: 0 auto 1px auto;
-  border-top: 1px solid rgba(240, 240, 240, 1.0);
+  border-top: 1px solid var(--sl-color-neutral-200, rgba(240, 240, 240, 1.0));
 }
 
 .pane-content {
@@ -269,8 +269,8 @@ upload-files div {
 
 /* Finally, let's style the header: */
 .pane-header{
-  background-color: rgba(255, 255, 255, 1);
-  color: rgba(22, 26, 30, 1.0);
+  background-color: var(--sl-color-neutral-0, rgba(255, 255, 255, 1));
+  color: var(--sl-color-neutral-900, rgba(22, 26, 30, 1.0));
   padding: .5rem;
   font-size: 1rem;
   font-weight: 400;
@@ -321,7 +321,7 @@ upload-files div {
 
 /*color theme*/
 html{
-  background-color: #e6f2f5;
+  background-color: var(--sl-color-primary-100, #e6f2f5);
 }
 
 .pane-desktop{
@@ -336,7 +336,7 @@ html{
 
 .filter-modal {
   max-width: 90%;
-  background-color: rgba(255,255,255,1);
+  background-color: var(--sl-color-neutral-0, rgba(255,255,255,1));
   padding: 10px;
   position: absolute;
   top: 0px;
@@ -389,7 +389,19 @@ html{
 
 html{
   /* background-color: #cadddf; */
-  background-color: #ffffff6a;
+  /* Opaque, in the theme's surface color: Moss's backdrop must not show through (it also blurs the text). */
+  background-color: var(--sl-color-neutral-0, #fff);
+  /* Light unless Moss says dark. theme.ts sets the class and the theme colors. */
+  color-scheme: light;
+}
+
+html.sl-theme-dark {
+  color-scheme: dark;
+}
+
+/* Shoelace draws the text of a primary button in neutral-0, which a theme sets to its surface color. */
+sl-button[variant='primary']::part(base) {
+  color: var(--tables-text-on-accent, var(--sl-color-neutral-0, #fff));
 }
 .note{
   background-color: #ff00ff;
@@ -414,7 +426,7 @@ body {
 }
 
 :global(.modal) {
-  background-color: white;
+  background-color: var(--sl-color-neutral-0, white);
   padding: 10px;
   position: absolute;
   top: 5px;
@@ -427,9 +439,9 @@ body {
 
 .create-session {
  max-width: 720px;
- border: 1px solid rgba(239, 240, 243, 1.0);
+ border: 1px solid var(--sl-color-neutral-200, rgba(239, 240, 243, 1.0));
  display: flex;
- background-color: rgba(243, 243, 245, 1.0);
+ background-color: var(--sl-color-neutral-50, rgba(243, 243, 245, 1.0));
  width: 100%;
  opacity: .6;
   transition: all .25s ease;
@@ -482,7 +494,7 @@ body {
 }
 
 .selected {
-  color: rgba(22, 26, 30, 1);
+  color: var(--sl-color-neutral-900, rgba(22, 26, 30, 1));
   background-color: transparent;
 }
 
@@ -491,7 +503,7 @@ body {
 }
 
 .nav-button:hover {
-  color: rgba(22, 26, 30, 1);
+  color: var(--sl-color-neutral-900, rgba(22, 26, 30, 1));
   cursor: pointer;
 }
 
@@ -527,7 +539,7 @@ animation: spin-animation 1s infinite;
 }
 
 .session-details {
-  background-color: white;
+  background-color: var(--sl-color-neutral-0, white);
   position: absolute;
   border: solid 1px;
   display: flex; flex-direction: column;
@@ -557,7 +569,7 @@ animation: spin-animation 1s infinite;
 }
 
 .attend svg path {
-  fill: #23AA50;
+  fill: var(--sl-color-success-600, #23AA50);
 }
 
 .attend.selected {        
@@ -616,7 +628,7 @@ animation: spin-animation 1s infinite;
   }
 
   .pane-header {
-    background: linear-gradient(180deg, #FFFFFF90 70%, rgba(255, 255, 255, .0) 100%);
+    background: linear-gradient(180deg, color-mix(in srgb, var(--sl-color-neutral-0) 56%, transparent) 70%, transparent 100%);
     background-color: transparent;
     z-index: 10;
     box-shadow: none;
@@ -651,7 +663,7 @@ animation: spin-animation 1s infinite;
     display: block;
     position: sticky;
     top: 15px;
-    background-color: rgba(255, 255, 255, 1);
+    background-color: var(--sl-color-neutral-0, rgba(255, 255, 255, 1));
     border-radius: 25px;
     padding: 0 15px;
     font-size: 16px;
@@ -659,13 +671,13 @@ animation: spin-animation 1s infinite;
     align-items: center;
     box-shadow: 0px 10px 15px rgba(0, 0, 0, .15);
     cursor: pointer;
-    border-top: solid 1px rgba(240, 240, 240, 1.0);
+    border-top: solid 1px var(--sl-color-neutral-200, rgba(240, 240, 240, 1.0));
   }
 
   .pill-button:hover {
-    background-color: rgb(240, 249, 2244);
-    border: solid 1px rgb(149, 219, 252);
-    color:  rgb(3, 105, 161);
+    background-color: var(--sl-color-neutral-0, rgb(240, 249, 2244));
+    border: solid 1px var(--sl-color-primary-600, rgb(149, 219, 252));
+    color:  var(--sl-color-primary-600, rgb(3, 105, 161));
     cursor: pointer;
   }
 
@@ -676,15 +688,15 @@ animation: spin-animation 1s infinite;
   
   .micro-button {
     cursor:pointer;
-    border: solid 1px #f0f0f0;
+    border: solid 1px var(--sl-color-neutral-200, #f0f0f0);
     border-radius: 3px;
     height: 23px;
     padding: 0 4px 0 4px;
   }
   .micro-button:hover {
-    background-color: rgb(240, 249, 2244);
-    border: solid 1px rgb(149, 219, 252);
-    color:  rgb(3, 105, 161);
+    background-color: var(--sl-color-neutral-0, rgb(240, 249, 2244));
+    border: solid 1px var(--sl-color-primary-600, rgb(149, 219, 252));
+    color:  var(--sl-color-primary-600, rgb(3, 105, 161));
   }
   
   .header-content h3, .create-session, .button-group.settings .button-title {

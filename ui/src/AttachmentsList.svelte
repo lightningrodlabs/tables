@@ -69,8 +69,8 @@
   .attachment-item {
   }
   .attachment-item-with-delete {
-    border:1px solid #aaa; 
-    background-color:rgba(0,255,0,.1); 
+    border:1px solid var(--sl-color-neutral-300, #aaa); 
+    background-color:color-mix(in srgb, var(--sl-color-success-600) 10%, transparent); 
     padding:4px;
     display:flex;
     margin-right:4px;

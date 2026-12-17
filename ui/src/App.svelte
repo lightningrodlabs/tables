@@ -7,6 +7,8 @@
   import ControllerBlockActiveBoards from './ControllerBlockActiveBoards.svelte'
   import { AppWebsocket, AdminWebsocket } from '@holochain/client';
   import '@shoelace-style/shoelace/dist/themes/light.css';
+  // Applies under the `sl-theme-dark` class, which theme.ts sets when Moss is drawn dark.
+  import '@shoelace-style/shoelace/dist/themes/dark.css';
   import 'highlight.js/styles/github.css';
   import { WeaveClient, isWeaveContext, initializeHotReload, type WAL } from '@theweave/api';
   import { ProfilesClient, ProfilesStore } from '@holochain-open-dev/profiles';
@@ -15,6 +17,7 @@
   import "@holochain-open-dev/profiles/dist/elements/create-profile.js";
   import LogoIcon from "./icons/LogoIcon.svelte";
   import { appletServices } from './we';
+  import { applyHints } from './theme';
   
   const appId = import.meta.env.VITE_APP_ID ? import.meta.env.VITE_APP_ID : 'tables'
   const roleName = 'tables'
@@ -75,6 +78,10 @@
     }
     else {
       weClient = await WeaveClient.connect(appletServices);
+      // Tables follows the Moss theme, and each change of it, in every view.
+      const weave = weClient;
+      applyHints(document.documentElement, weave.getUiHints());
+      weave.onUiHintsChange((hints) => applyHints(document.documentElement, hints));
 
       switch (weClient.renderInfo.type) {
         case "applet-view":
@@ -194,7 +201,7 @@
 .welcome-text {
   margin: 40px;
   border-radius: 20px;
-  background-color: #3498db ;
+  background-color: var(--sl-color-primary-600, #3498db) ;
 }
 .create-profile {
   padding-top: 100px;
@@ -221,9 +228,9 @@ create-profile {
   align-items: center;
 }
 :global(.loader) {
-  border: 8px solid #f3f3f3;
+  border: 8px solid var(--sl-color-neutral-200, #f3f3f3);
   border-radius: 50%;
-  border-top: 8px solid #3498db;
+  border-top: 8px solid var(--sl-color-primary-600, #3498db);
   width: 50px;
   height: 50px;
   -webkit-animation: spin 2s linear infinite; /* Safari */

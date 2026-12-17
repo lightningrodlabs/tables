@@ -443,15 +443,15 @@
 
     /* Mirror Card Specific */
     .mirror-card {
-        background: linear-gradient(135deg, #e8e8e8 0%, #b8b8b8 100%);
-        border: 1px solid rgba(0, 0, 0, 0.1);
-        color: #1a1a1a;
+        background: linear-gradient(135deg, var(--sl-color-neutral-100, #e8e8e8) 0%, var(--sl-color-neutral-300, #b8b8b8) 100%);
+        border: 1px solid var(--sl-color-neutral-200, rgba(0, 0, 0, 0.1));
+        color: var(--sl-color-neutral-900, #1a1a1a);
     }
 
     .mirror-card:hover {
         transform: translateY(-4px) scale(1.02);
         box-shadow: 0px 6px 20px rgba(0, 0, 0, 0.25);
-        background: linear-gradient(135deg, #f5f5f5 0%, #c8c8c8 100%);
+        background: linear-gradient(135deg, var(--sl-color-neutral-50, #f5f5f5) 0%, var(--sl-color-neutral-200, #c8c8c8) 100%);
         width: 250px;
         height: 100px;
         margin: -5px;
@@ -483,15 +483,15 @@
     }
 
     .mirror-indicator {
-        background: rgba(0, 0, 0, 0.08);
+        background: color-mix(in srgb, var(--sl-color-neutral-500) 8%, transparent);
         backdrop-filter: blur(10px);
     }
 
     /* New Item Card */
     .new-item-card {
-        background: linear-gradient(135deg, #f8f8f8 0%, #e0e0e0 100%);
-        border: 2px dashed #aaa;
-        color: #666;
+        background: linear-gradient(135deg, var(--sl-color-neutral-50, #f8f8f8) 0%, var(--sl-color-neutral-100, #e0e0e0) 100%);
+        border: 2px dashed var(--sl-color-neutral-300, #aaa);
+        color: var(--sl-color-neutral-700, #666);
         display: flex;
         align-items: center;
         justify-content: center;
@@ -499,8 +499,8 @@
     }
 
     .new-item-card:hover {
-        border-color: #888;
-        background: linear-gradient(135deg, #ffffff 0%, #f0f0f0 100%);
+        border-color: var(--sl-color-neutral-400, #888);
+        background: linear-gradient(135deg, var(--sl-color-neutral-0, #ffffff) 0%, var(--sl-color-neutral-50, #f0f0f0) 100%);
         transform: translateY(-2px);
         box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.15);
         width: 250px;
@@ -518,13 +518,13 @@
     .new-item-label {
         font-size: 13px;
         font-weight: 600;
-        color: #666;
+        color: var(--sl-color-neutral-700, #666);
         text-transform: uppercase;
         letter-spacing: 0.5px;
     }
 
     .new-item-card:hover .new-item-label {
-        color: #333
+        color: var(--sl-color-neutral-900, #333)
     }
 
     .modal-overlay {
@@ -541,7 +541,7 @@
     }
 
     .modal-content {
-        background: white;
+        background: var(--sl-color-neutral-0, white);
         padding: 32px;
         border-radius: 12px;
         box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
@@ -551,7 +551,7 @@
     .modal-content h3 {
         margin: 0 0 24px 0;
         text-align: center;
-        color: #333;
+        color: var(--sl-color-neutral-900, #333);
         font-size: 20px;
     }
 
@@ -567,8 +567,8 @@
         align-items: center;
         gap: 12px;
         padding: 24px;
-        background: white;
-        border: 2px solid #ddd;
+        background: var(--sl-color-neutral-0, white);
+        border: 2px solid var(--sl-color-neutral-200, #ddd);
         border-radius: 8px;
         cursor: pointer;
         transition: all 0.2s ease;
@@ -576,8 +576,8 @@
     }
 
     .choice-btn:hover {
-        border-color: #4caf50;
-        background: #f8f8f8;
+        border-color: var(--sl-color-success-600, #4caf50);
+        background: var(--sl-color-neutral-0, #f8f8f8);
         transform: translateY(-2px);
         box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
     }
@@ -585,11 +585,11 @@
     .choice-btn span {
         font-size: 14px;
         font-weight: 600;
-        color: #555;
+        color: var(--sl-color-neutral-700, #555);
     }
 
     .choice-btn:hover span {
-        color: #333;
+        color: var(--sl-color-neutral-900, #333);
     }
 
     .preset-section {
@@ -599,7 +599,7 @@
 
     .divider {
         text-align: center;
-        color: #999;
+        color: var(--sl-color-neutral-500, #999);
         font-size: 12px;
         font-weight: 600;
         margin-bottom: 16px;
@@ -613,7 +613,7 @@
         top: 50%;
         width: 40%;
         height: 1px;
-        background: #ddd;
+        background: var(--sl-color-neutral-100, #ddd);
     }
 
     .divider::before {
@@ -626,7 +626,7 @@
 
     .preset-section h4 {
         margin: 0 0 12px 0;
-        color: #333;
+        color: var(--sl-color-neutral-900, #333);
         font-size: 14px;
         text-align: center;
     }
@@ -634,7 +634,7 @@
     .preset-select {
         width: 100%;
         padding: 10px;
-        border: 2px solid #ddd;
+        border: 2px solid var(--sl-color-neutral-200, #ddd);
         border-radius: 6px;
         font-size: 14px;
         margin-bottom: 12px;
@@ -643,17 +643,17 @@
     }
 
     .preset-select:hover {
-        border-color: #4caf50;
+        border-color: var(--sl-color-success-600, #4caf50);
     }
 
     .preset-select:focus {
         outline: none;
-        border-color: #4caf50;
+        border-color: var(--sl-color-success-600, #4caf50);
     }
 
     .preset-description {
         font-size: 13px;
-        color: #666;
+        color: var(--sl-color-neutral-700, #666);
         margin: 8px 0;
         line-height: 1.4;
         text-align: center;
@@ -663,7 +663,7 @@
     .preset-import-btn {
         width: 100%;
         padding: 12px;
-        background: #4caf50;
+        background: var(--sl-color-success-600, #4caf50);
         color: white;
         border: none;
         border-radius: 6px;
@@ -675,13 +675,13 @@
     }
 
     .preset-import-btn:hover:not(:disabled) {
-        background: #45a049;
+        background: var(--sl-color-success-600, #45a049);
         transform: translateY(-1px);
         box-shadow: 0 4px 12px rgba(76, 175, 80, 0.3);
     }
 
     .preset-import-btn:disabled {
-        background: #ccc;
+        background: var(--sl-color-neutral-200, #ccc);
         cursor: not-allowed;
     }
 </style>

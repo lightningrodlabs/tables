@@ -76,7 +76,7 @@ let disabled = true
   display: flex;
   flex-direction: column;
   min-height: 0;
-  background-color: #fff;
+  background-color: var(--sl-color-neutral-0, #fff);
   height: 100vh;
   position: relative;
 }

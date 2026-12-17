@@ -28,8 +28,8 @@
 
 <style>
   :global(.ruleGroup) {
-    background-color: #6f6f6f7b;
-    border-color: #dbdbdbdb;
+    background-color: color-mix(in srgb, var(--sl-color-neutral-500) 48%, transparent);
+    border-color: var(--sl-color-neutral-200, #dbdbdbdb);
     width: fit-content;
     border-radius: 0;
     margin-top: 6px;
@@ -37,14 +37,14 @@
   }
 
   :global(.ruleGroup select, .ruleGroup button, .ruleGroup input) {
-    background-color: #6f6f6f7b;
-    border: 1px solid #dbdbdbdb;
+    background-color: color-mix(in srgb, var(--sl-color-neutral-500) 48%, transparent);
+    border: 1px solid var(--sl-color-neutral-200, #dbdbdbdb);
     color: #ffffffca;
     padding: 2px 4px;
     font-weight: bold;
   }
 
   :global(.ruleGroup select:hover, .ruleGroup button:hover, .ruleGroup input:focus) {
-    background-color: #c5c5c5;
+    background-color: var(--sl-color-neutral-200, #c5c5c5);
   }
 </style>

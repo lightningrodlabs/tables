@@ -62,7 +62,7 @@
     border-radius: 50%;
   }
   a:hover.bug-link {
-    background-color: #ddd;
+    background-color: var(--sl-color-neutral-100, #ddd);
   }
   .toolbar {
     /* background: linear-gradient(90.1deg, rgb(101 62 14) 0%, rgb(118, 75, 26) 100%); */

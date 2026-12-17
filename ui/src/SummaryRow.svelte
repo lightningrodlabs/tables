@@ -269,7 +269,7 @@
     border-bottom: 1px solid;
     overflow: hidden;
     text-overflow: ellipsis;
-    background-color: #a9a9a9; 
+    background-color: var(--sl-color-neutral-200, #a9a9a9); 
     color: white;
   }
 
@@ -277,7 +277,7 @@
     /* background-color: #964d08;
     border: 1px solid rgb(108, 53, 1); */
     background-color: #909090;
-    border: 1px solid rgb(97, 97, 97);
+    border: 1px solid var(--sl-color-neutral-400, rgb(97, 97, 97));
   }
 
   .column-summary .copyWal {
@@ -306,7 +306,7 @@
   }
 
   .copyWal:hover {
-    background-color: #b9b9b9;
+    background-color: var(--sl-color-neutral-200, #b9b9b9);
   }
 
 </style>

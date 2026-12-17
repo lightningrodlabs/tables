@@ -46,7 +46,7 @@
   .board-button {
     margin-left: 10px;
     background: #263798;
-    border: 1px solid rgba(35, 32, 74, 0.1);
+    border: 1px solid var(--sl-color-neutral-200, rgba(35, 32, 74, 0.1));
     box-shadow: 0px 4px 4px rgba(66, 66, 66, 0.1);
     border-radius: 5px;
     transition: all .25s ease;

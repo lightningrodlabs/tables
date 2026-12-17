@@ -152,7 +152,7 @@
 </div>
 <style>
   * {
-    color: rgb(67, 65, 65);
+    color: var(--sl-color-neutral-900, rgb(67, 65, 65));
   }
 
   .row-fields {
@@ -163,7 +163,7 @@
     display: flex;
     flex-basis: 100%;
     font-style: normal;
-    color: rgba(35, 32, 74, 1.0);
+    color: var(--sl-color-neutral-900, rgba(35, 32, 74, 1.0));
     justify-content: space-between;
     flex-direction: column;
   }
@@ -181,7 +181,7 @@
   .card-wrapper::-webkit-scrollbar-thumb {
       height: 5px;
       border-radius: 5px;
-      background: rgba(20,60,119,.3);
+      background: color-mix(in srgb, var(--sl-color-primary-600) 30%, transparent);
       opacity: 1;
   }
   .card-elements {
@@ -278,7 +278,7 @@
   .comments {
     margin-top: 5px;
     padding-top: 5px;
-    background: linear-gradient(180deg, rgba(102, 138, 174, 0.1) 0%, rgba(189, 209, 230, 0) 100%);
+    background: linear-gradient(180deg, color-mix(in srgb, var(--sl-color-primary-600) 10%, transparent) 0%, transparent 100%);
  
   }
 
@@ -309,9 +309,9 @@
     padding-bottom: 15px;
     margin-bottom: 10px;
     box-shadow: 0px 4px 4px rgba(35, 32, 74, 0.15);
-    background-color: #fff;
+    background-color: var(--sl-color-neutral-0, #fff);
     line-height: 16px;
-    color: #23204A;
+    color: var(--sl-color-neutral-900, #23204A);
     border-radius: 5px;
     display: flex;
     flex-direction: column;
@@ -370,27 +370,27 @@
 
   .card-controls .details-button {
     margin-left: 10px;
-    background: #FFFFFF;
-    border: 1px solid rgba(35, 32, 74, 0.1);
+    background: var(--sl-color-neutral-0, #FFFFFF);
+    border: 1px solid var(--sl-color-neutral-200, rgba(35, 32, 74, 0.1));
     box-shadow: 0px 4px 4px rgba(66, 66, 66, 0.1);
     border-radius: 5px;
   }
 
   .card-section {
-    border-top: 1px solid rgba(35, 32, 75, .1);
+    border-top: 1px solid var(--sl-color-neutral-200, rgba(35, 32, 75, .1));
     padding: 20px;
     width: 100%;
   }
 
   .detail-label {
-    color: rgba(35, 32, 75, .5);
+    color: var(--sl-color-neutral-900, rgba(35, 32, 75, .5));
     padding-bottom: 10px;
   }
 
   .details-button:hover {
-    background-color: rgb(240, 249, 2244);
-    border: solid 1px rgb(149, 219, 252);
-    color:  rgb(3, 105, 161);
+    background-color: var(--sl-color-neutral-0, rgb(240, 249, 2244));
+    border: solid 1px var(--sl-color-primary-600, rgb(149, 219, 252));
+    color:  var(--sl-color-primary-600, rgb(3, 105, 161));
   }
   
   .comment-text {
@@ -440,7 +440,7 @@
     border-radius: 5px;
     padding: 10px;
     font-size: 15px;
-    border: 1px dashed rgba(35, 32, 75, .1);
+    border: 1px dashed var(--sl-color-neutral-200, rgba(35, 32, 75, .1));
   }
 
   .add-checklist {
@@ -451,7 +451,7 @@
     padding: 5px;
     display: flex;
     justify-content: space-between;
-    background-color: rgba(241, 245, 247, 0);
+    background-color: color-mix(in srgb, var(--sl-color-neutral-0) 0%, transparent);
     transition: all .25s ease;
     border-radius: 5px;
     align-items: center;
@@ -459,7 +459,7 @@
   }
 
   .checklist-item:hover {
-    background-color: rgba(241, 245, 247, 1.0);
+    background-color: var(--sl-color-neutral-50, rgba(241, 245, 247, 1.0));
   }
 
   .add-checklist-item {
@@ -470,11 +470,11 @@
 
   .add-checklist-item:hover {
     cursor: pointer;
-    background-color: rgba(241, 245, 247, 1.0);
+    background-color: var(--sl-color-neutral-50, rgba(241, 245, 247, 1.0));
   }
 
   .add-item-icon, .adding-checklist-empty-box {
-    background-color: rgba(212, 212, 216, .40);
+    background-color: color-mix(in srgb, var(--sl-color-neutral-500) 40%, transparent);
     display: inline-flex;
     width: 16px;
     align-items: center;

@@ -251,7 +251,7 @@
 
 <style>
     .duplicate {
-        border: 2px solid red;
+        border: 2px solid var(--sl-color-danger-600, red);
     }
 
     .copyWal {
@@ -266,16 +266,16 @@
     }
 
     .copyWal:hover {
-        background-color: #bababa;
+        background-color: var(--sl-color-neutral-200, #bababa);
     }
 
     .edit-cell-input {
         /* background-color: rgb(251, 216, 174); */
         /* background-color: #aedcfb; */
-        background-color: white;
+        background-color: var(--sl-color-neutral-0, white);
         border: 0;
         padding: 0;
-        outline: 1px solid #b3b3b3;
+        outline: 1px solid var(--sl-color-neutral-300, #b3b3b3);
         /* outline: none; */
         /* margin: 2px; */
         display: inline-block;
@@ -290,20 +290,20 @@
         list-style: none;
         padding: 0;
         margin-top: 5px;
-        background: white;
-        border: 1px solid #ccc;
+        background: var(--sl-color-neutral-0, white);
+        border: 1px solid var(--sl-color-neutral-300, #ccc);
         width: 196px;
         position:absolute; 
         margin-top: 29px;
-        border: 4px solid rgb(173, 173, 173);
+        border: 4px solid var(--sl-color-neutral-300, rgb(173, 173, 173));
     }
 
     li.label-suggestion {
-        background-color: white;
-        border: 1px solid #ccc;
+        background-color: var(--sl-color-neutral-0, white);
+        border: 1px solid var(--sl-color-neutral-300, #ccc);
         cursor: pointer;
         padding: 4px 8px;
-        color: black;
+        color: var(--sl-color-neutral-900, black);
         font-size: 13px; 
         font-weight: bold; 
         margin: 0; 

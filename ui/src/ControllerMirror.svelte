@@ -107,13 +107,13 @@
     display: flex;
     flex-direction: column;
     min-height: 0;
-    background-color: #fff;
+    background-color: var(--sl-color-neutral-0, #fff);
     height: 100vh;
     position: relative;
   }
 
   .wrapper {
-    background-color: #ffffff;
+    background-color: var(--sl-color-neutral-0, #ffffff);
   }
 
   :global(:root) {
@@ -162,18 +162,18 @@
   }
   
   .error {
-    color: #d32f2f;
-    background-color: #ffebee;
+    color: var(--sl-color-danger-600, #d32f2f);
+    background-color: color-mix(in srgb, var(--sl-color-danger-600) 12%, transparent);
     padding: 16px;
     border-radius: 4px;
-    border: 1px solid #ef5350;
+    border: 1px solid var(--sl-color-danger-600, #ef5350);
     font-weight: 500;
   }
   
   .loader {
-    border: 8px solid #f3f3f3;
+    border: 8px solid var(--sl-color-neutral-200, #f3f3f3);
     border-radius: 50%;
-    border-top: 8px solid #3498db;
+    border-top: 8px solid var(--sl-color-primary-600, #3498db);
     width: 50px;
     height: 50px;
     animation: spin 2s linear infinite;

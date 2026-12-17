@@ -169,7 +169,7 @@ sl-input::part(base) {
     /* background-color: rgb(188, 128, 25); */
     background-color: #55555584;
     /* border: 1px solid rgb(188, 128, 25); */
-    border: 1px solid #202020;
+    border: 1px solid var(--sl-color-neutral-400, #202020);
 }
 
 sl-input::part(input) {
