@@ -266,8 +266,9 @@ export class Mirror {
   
   async leave() {
     if (this.session) {
-      this.session.leaveSession()
+      const session = this.session
       this.session = undefined
+      await session.leaveSession()
       console.log("LEFT SESSION")
     }
   }
@@ -314,7 +315,7 @@ export class Mirror {
     }
   }
   async commitChanges() {
-      this.session.commitChanges()
+      await this.session.commitChanges()
   }
 
 }
