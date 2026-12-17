@@ -61,7 +61,7 @@
     height: 0; 
     border-top: 8px solid transparent;
     border-bottom: 8px solid transparent;
-    border-left: 10px solid green;
+    border-left: 10px solid var(--sl-color-success-600, green);
   }
 
   .wrapper {

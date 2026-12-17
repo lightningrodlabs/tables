@@ -254,12 +254,12 @@
   }
 
   .setting {
-    background-color: white;
+    background-color: var(--sl-color-neutral-0, white);
     margin-bottom: 15px;
     box-shadow: 0px 2px 3px rgba(35, 32, 74, 0.15);
     font-size: 12px;
     line-height: 16px;
-    color: #23204A;
+    color: var(--sl-color-neutral-900, #23204A);
     border-radius: 5px;
     display:flex;
     flex-direction:column;
@@ -299,7 +299,7 @@
     font-weight: bold;
     font-size: 18px;
     margin-bottom: 10px;
-    color: rgba(86, 94, 109, 1.0);
+    color: var(--sl-color-neutral-700, rgba(86, 94, 109, 1.0));
   }
   .unselectable {
     -webkit-touch-callout: none;
@@ -310,13 +310,13 @@
     user-select: none;
   }
   .add-item {
-    background-color: white;
+    background-color: var(--sl-color-neutral-0, white);
     margin: 0px 10px 10px 10px;
     box-shadow: 0px 4px 8px rgba(35, 32, 74, 0.25);
-    border-top: 1px solid #e0e0e0;
+    border-top: 1px solid var(--sl-color-neutral-200, #e0e0e0);
     font-size: 16px;
     line-height: 16px;
-    color: rgba(86, 94, 109, 1.0);
+    color: var(--sl-color-neutral-700, rgba(86, 94, 109, 1.0));
     border-radius: 5px;
     display:flex;
     flex-direction: row;
@@ -332,7 +332,7 @@
   .add-item span {
     display: block;
     margin-left: 5px;
-    color: rgba(86, 94, 109, 1.0);
+    color: var(--sl-color-neutral-700, rgba(86, 94, 109, 1.0));
   }
 .modal {
   background-color: var(--light-text-color);

@@ -124,7 +124,7 @@
 </div>
 <style>
   * {
-    color: black;
+    color: var(--sl-color-neutral-900, black);
   }
 
   .app {

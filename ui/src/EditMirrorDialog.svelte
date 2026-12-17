@@ -214,15 +214,15 @@
     all:initial;
     display: inline-block;
     width: 100%;
-    background: white;
+    background: var(--sl-color-neutral-0, white);
   }
 
   input.title {
     width: 100%;
     height: 30px;
-    border: 1px solid #ccc;
+    border: 1px solid var(--sl-color-neutral-300, #ccc);
     padding: 5px;
-    background-color: #fff;
+    background-color: var(--sl-color-neutral-0, #fff);
   }
 
   button.add-var {
@@ -240,7 +240,7 @@
   }
 
   button.remove-var {
-    background-color: #ff4c4c;
+    background-color: var(--sl-color-danger-600, #ff4c4c);
     color: white;
     padding: 5px 10px;
     border: none;
@@ -248,10 +248,10 @@
     margin-left: 10px;
   }
   button.remove-var:hover {
-    background-color: #d43f3f;
+    background-color: var(--sl-color-danger-600, #d43f3f);
   }
   button.assign-wal {
-    background-color: #4caf50;
+    background-color: var(--sl-color-success-600, #4caf50);
     color: white;
     padding: 5px 10px;
     border: none;
@@ -259,7 +259,7 @@
     margin-left: 10px;
   }
   button.assign-wal:hover {
-    background-color: #45a049;
+    background-color: var(--sl-color-success-600, #45a049);
   }
   .variables {
     display: flex;
@@ -267,12 +267,12 @@
     margin-top: 10px;
   }
   .variable {
-    border: 1px solid #ccc;
+    border: 1px solid var(--sl-color-neutral-300, #ccc);
     padding: 5px;
-    background-color: white;
+    background-color: var(--sl-color-neutral-0, white);
   }
   button.save {
-    background-color: #4caf50;
+    background-color: var(--sl-color-success-600, #4caf50);
     color: white;
     padding: 10px 20px;
     border: none;

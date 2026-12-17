@@ -39,7 +39,7 @@
 </div>
 <style>
   .bordered {
-    border: solid 1px gray;
+    border: solid 1px var(--sl-color-neutral-400, gray);
   }
   .wrapper {
     border-radius: 50%;

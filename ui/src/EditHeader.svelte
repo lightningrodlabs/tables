@@ -225,7 +225,7 @@
 .dropdown-menu {
   position: fixed;
   z-index: 1000;
-  background: white;
+  background: var(--sl-color-neutral-0, white);
   border: 1px solid #462700;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
   width: 160px;
@@ -239,9 +239,9 @@
   padding: 8px 12px;
   font-weight: bold;
   font-size: 14px;
-  color: #4a4a4a;
-  border-bottom: 1px solid #e0e0e0;
-  background: #f5f5f5;
+  color: var(--sl-color-neutral-900, #4a4a4a);
+  border-bottom: 1px solid var(--sl-color-neutral-200, #e0e0e0);
+  background: var(--sl-color-neutral-50, #f5f5f5);
 }
 
 .dropdown-item {
@@ -249,29 +249,29 @@
   width: 100%;
   padding: 8px 16px;
   border: none;
-  background: white;
+  background: var(--sl-color-neutral-0, white);
   text-align: left;
   cursor: pointer;
   font-size: 14px;
-  color: #333;
+  color: var(--sl-color-neutral-900, #333);
   transition: background-color 0.15s ease;
 }
 
 .dropdown-item:hover {
-  background-color: #f0f0f0;
+  background-color: var(--sl-color-neutral-50, #f0f0f0);
 }
 
 .dropdown-item.danger {
-  color: #d32f2f;
+  color: var(--sl-color-danger-600, #d32f2f);
 }
 
 .dropdown-item.danger:hover {
-  background-color: #ffebee;
+  background-color: color-mix(in srgb, var(--sl-color-danger-600) 12%, transparent);
 }
 
 .dropdown-divider {
   height: 1px;
-  background: #e0e0e0;
+  background: var(--sl-color-neutral-100, #e0e0e0);
   margin: 4px 0;
 }
 
@@ -284,14 +284,14 @@
   margin-bottom: 4px;
   font-size: 12px;
   font-weight: 600;
-  color: #555;
+  color: var(--sl-color-neutral-700, #555);
 }
 
 .dropdown-input,
 .dropdown-select {
   width: 100%;
   padding: 6px 8px;
-  border: 1px solid #ccc;
+  border: 1px solid var(--sl-color-neutral-300, #ccc);
   border-radius: 0px;
   font-size: 14px;
   box-sizing: border-box;
@@ -300,36 +300,36 @@
 .dropdown-input:focus,
 .dropdown-select:focus {
   outline: none;
-  border-color: #3c3c3c;
+  border-color: var(--sl-color-neutral-400, #3c3c3c);
 }
 
 .dropdown-actions {
   display: flex;
   gap: 8px;
   padding: 8px 12px;
-  border-top: 1px solid #e0e0e0;
-  background: #fafafa;
+  border-top: 1px solid var(--sl-color-neutral-200, #e0e0e0);
+  background: var(--sl-color-neutral-0, #fafafa);
 }
 
 .dropdown-action-btn {
   flex: 1;
   padding: 6px 12px;
-  border: 1px solid #ccc;
+  border: 1px solid var(--sl-color-neutral-300, #ccc);
   border-radius: 0px;
-  background: white;
+  background: var(--sl-color-neutral-0, white);
   cursor: pointer;
   font-size: 13px;
   transition: all 0.15s ease;
 }
 
 .dropdown-action-btn:hover {
-  background: #f0f0f0;
+  background: var(--sl-color-neutral-50, #f0f0f0);
 }
 
 .dropdown-action-btn.primary {
   background: #454545;
   color: white;
-  border-color: #363636;
+  border-color: var(--sl-color-neutral-400, #363636);
 }
 
 .dropdown-action-btn.primary:hover {

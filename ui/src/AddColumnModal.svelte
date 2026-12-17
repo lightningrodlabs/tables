@@ -213,7 +213,7 @@ on:click={
     margin: 15% auto;
     padding: 20px;
     border-radius: 6px;
-    border: 1px solid #888;
+    border: 1px solid var(--sl-color-neutral-400, #888);
     width: fit-content;
     max-width: 80%;
   }
@@ -229,7 +229,7 @@ on:click={
   } */
 
   .close {
-    color: #aaa;
+    color: var(--sl-color-neutral-500, #aaa);
     float: right;
     font-size: 28px;
     font-weight: bold;
@@ -237,7 +237,7 @@ on:click={
 
   .close:hover,
   .close:focus {
-    color: black;
+    color: var(--sl-color-neutral-900, black);
     text-decoration: none;
     cursor: pointer;
   }
