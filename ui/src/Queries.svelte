@@ -144,7 +144,7 @@ function injectColumnNames(query) {
 
   {#if fields && newQueryBool}
     <div 
-      style="margin-left: 81px; border: 1px solid rgb(115 115 115); padding: 10px; background-color: rgb(223 223 223);
+      style="margin-left: 81px; border: 1px solid var(--sl-color-neutral-400, rgb(115 115 115)); padding: 10px; background-color: var(--sl-color-neutral-100, rgb(223 223 223));
         width: {200 * $state.columnDefs.length + 1}px
       "
     >
@@ -153,7 +153,7 @@ function injectColumnNames(query) {
           bind:value={queryName}
           type="text" 
           placeholder="Filter name" 
-          style="width: 203px; margin-right: 4px; background-color: #fff; border: 0; padding: 4px"
+          style="width: 203px; margin-right: 4px; background-color: var(--sl-color-neutral-0, #fff); border: 0; padding: 4px"
         />
       </div>
 
@@ -205,10 +205,12 @@ function injectColumnNames(query) {
 
   .query-button-select:hover {
     background-color: #dbb63d !important;
+    color: black;
   }
 
   .selected-query {
     background-color: #dbb63d !important;
+    color: black;
     border: 2px solid !important;
     padding: 4px !important;
   }

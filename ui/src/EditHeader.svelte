@@ -226,7 +226,7 @@
   position: fixed;
   z-index: 1000;
   background: var(--sl-color-neutral-0, white);
-  border: 1px solid #462700;
+  border: 1px solid var(--tables-grid);
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
   width: 160px;
   margin-left: 40px;

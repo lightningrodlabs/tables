@@ -93,7 +93,7 @@
             {#if state && context.assetType == "Column Summary"}
               {@const def = $state.columnDefs.find(c=>c.id == context.columnId)}
               <SummaryRow
-                color={"#000000"}
+                color="var(--sl-color-neutral-900, #000000)"
                 activeBoard={$activeBoard}
                 query={context.query ? context.query : "true"}
                 sumType={context.sumType}

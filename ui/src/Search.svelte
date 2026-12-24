@@ -176,7 +176,7 @@ sl-input::part(input) {
     color: #fff;
 }
 
-:global(sl-input) {
+sl-input {
 --sl-input-placeholder-color: #fff;
 }
 </style>

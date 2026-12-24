@@ -395,8 +395,14 @@ html{
   color-scheme: light;
 }
 
+/* The lines of a table. The brown does not show on a dark surface. */
+html {
+  --tables-grid: #462700;
+}
+
 html.sl-theme-dark {
   color-scheme: dark;
+  --tables-grid: var(--sl-color-neutral-300);
 }
 
 /* Shoelace draws the text of a primary button in neutral-0, which a theme sets to its surface color. */

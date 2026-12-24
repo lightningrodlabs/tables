@@ -28,8 +28,8 @@
 
 <style>
   :global(.ruleGroup) {
-    background-color: color-mix(in srgb, var(--sl-color-neutral-500) 48%, transparent);
-    border-color: var(--sl-color-neutral-200, #dbdbdbdb);
+    background-color: var(--sl-color-neutral-200, #dbdbdbdb);
+    border-color: var(--sl-color-neutral-400, #dbdbdbdb);
     width: fit-content;
     border-radius: 0;
     margin-top: 6px;
@@ -37,9 +37,9 @@
   }
 
   :global(.ruleGroup select, .ruleGroup button, .ruleGroup input) {
-    background-color: color-mix(in srgb, var(--sl-color-neutral-500) 48%, transparent);
-    border: 1px solid var(--sl-color-neutral-200, #dbdbdbdb);
-    color: #ffffffca;
+    background-color: var(--sl-color-neutral-0, #fff);
+    border: 1px solid var(--sl-color-neutral-400, #dbdbdbdb);
+    color: var(--sl-color-neutral-900, #1a1a1a);
     padding: 2px 4px;
     font-weight: bold;
   }

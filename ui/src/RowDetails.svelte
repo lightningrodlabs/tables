@@ -134,7 +134,7 @@
       </div>
       <div class="belongs-to" style="display:flex; align-items: center;">
         {#if row && row.creator}
-          <div style="margin-left:20px;margin-right:5px;">Created by:</div><Avatar size={20}  agentPubKey={decodeHashFromBase64(row.creator)}/>
+          <div style="margin-left:20px;margin-right:5px;">Created by:</div><Avatar size={20} nameColor="inherit" agentPubKey={decodeHashFromBase64(row.creator)}/>
         {/if}
       </div>
       <div class="row-fields">

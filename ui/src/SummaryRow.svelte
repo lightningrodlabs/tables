@@ -290,7 +290,7 @@
 
   select {
     background-color: #8a8a8a;
-    color: #ece0cc;
+    color: #fff;
     border: none;
     height: 18px;
     padding: 0;

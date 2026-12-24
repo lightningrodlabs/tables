@@ -279,7 +279,7 @@
                     class="item-card mirror-card" >
                     <div class="card-type-indicator mirror-indicator">
                         <span class="type-icon">
-                            <SvgIcon color="#444" size="16px" icon="faEye" />
+                            <SvgIcon size="16px" icon="faEye" />
                         </span>
                     </div>
                     <MirrorMenuItem largeDisplay={true} mirrorHash={item.hash}></MirrorMenuItem>
@@ -297,11 +297,11 @@
                 <h3>Create New</h3>
                 <div class="choice-buttons">
                     <button class="choice-btn" on:click={() => { showCreateChoice = false; newBoardDialog.open(); }}>
-                        <SvgIcon color="#444" size="32px" icon="faBars" />
+                        <SvgIcon size="32px" icon="faBars" />
                         <span>Table</span>
                     </button>
                     <button class="choice-btn" on:click={() => { showCreateChoice = false; newMirrorDialog.open(true); }}>
-                        <SvgIcon color="#444" size="32px" icon="faEye" />
+                        <SvgIcon size="32px" icon="faEye" />
                         <span>View</span>
                     </button>
                 </div>
@@ -342,7 +342,7 @@
             style="display: flex; align-items: center; margin-left: 10px; margin-top: 10px;"
         >
             <input type="checkbox" bind:checked={showArchived} id="toggle-archived" style="margin-left: 10px;"/>
-            <label for="toggle-archived" style="cursor: pointer; margin-left: 5px; font-size: 13px; color: #666;">
+            <label for="toggle-archived" style="cursor: pointer; margin-left: 5px; font-size: 13px; color: var(--sl-color-neutral-700, #666);">
                 Show Archive?
             </label>
         </div>
@@ -367,7 +367,7 @@
                             class="item-card mirror-card" >
                             <div class="card-type-indicator mirror-indicator">
                                 <span class="type-icon">
-                                    <SvgIcon color="#444" size="16px" icon="faEye" />
+                                    <SvgIcon size="16px" icon="faEye" />
                                 </span>
                             </div>
                             <MirrorMenuItem largeDisplay={true} mirrorHash={item.hash}></MirrorMenuItem>
@@ -664,7 +664,7 @@
         width: 100%;
         padding: 12px;
         background: var(--sl-color-success-600, #4caf50);
-        color: white;
+        color: var(--tables-text-on-accent, white);
         border: none;
         border-radius: 6px;
         font-size: 14px;

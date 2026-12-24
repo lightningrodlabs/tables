@@ -429,7 +429,7 @@
         </div>
         {#if isDragging}
           {#each $state.rows as row}
-            <div class="data-cell" style="width:{width}px; background-color: #f0f0f0; border-right: 1px solid #462700; border-bottom: 1px solid #462700;">
+            <div class="data-cell" style="width:{width}px; background-color: var(--sl-color-neutral-100, #f0f0f0); border-right: 1px solid var(--tables-grid); border-bottom: 1px solid var(--tables-grid);">
               {row.cells[$state.columnDefs[index].id]?.value || "null"}
             </div>
           {/each}
@@ -681,7 +681,7 @@
   }
   
   .modal-content {
-    background-color: #ffecd4;
+    background-color: var(--sl-color-neutral-0, #ffecd4);
     position: static;
     left: 0;
     margin: 15% auto;
@@ -712,7 +712,7 @@
   .header-actions-cell {
     width: 22px;
     cursor: pointer;
-    border-right: 1px solid #462700;
+    border-right: 1px solid var(--tables-grid);
   }
 
   .header-action-placeholder {
@@ -744,7 +744,7 @@
   .row-actions-cell {
     width: 72px;
     cursor: pointer;
-    border-right: 1px solid #462700;
+    border-right: 1px solid var(--tables-grid);
     display: flex;
   }
 
@@ -798,7 +798,7 @@
     font-weight: bold;
     color: var(--sl-color-neutral-900, black);
     background-color: var(--sl-color-neutral-50, #ededed);
-    border-top: 1px solid #462700;
+    border-top: 1px solid var(--tables-grid);
     display: flex;
   }
 
@@ -852,7 +852,7 @@
   .summary-row {
     display: flex;
     width: fit-content;
-    border-right: 1px solid #462700;
+    border-right: 1px solid var(--tables-grid);
   }
 
   .summary-row .remove-summary-row {
@@ -866,8 +866,8 @@
   .data-cell, .header-cell {
     padding-right: 2px;
     padding-left: 2px;
-    border-right: 1px solid #462700;
-    border-bottom: 1px solid #462700;
+    border-right: 1px solid var(--tables-grid);
+    border-bottom: 1px solid var(--tables-grid);
     overflow: hidden;
     text-overflow: ellipsis;
   }
