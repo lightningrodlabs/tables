@@ -31,3 +31,33 @@ jobs:
         run: |
           nix develop --command bash -c "npm test -w ui && npm run build -w ui"
 
+  e2e:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v2
+
+      - name: Install nix
+        uses: cachix/install-nix-action@v27
+        with:
+          extra_nix_config: |
+            experimental-features = flakes nix-command
+
+      - uses: cachix/cachix-action@v10
+        with:
+          name: holochain-ci
+
+      - name: Install
+        run: |
+          nix develop --command bash -c "npm i"
+          npx playwright install --with-deps chromium
+
+      # The real UI on a real conductor, with a stub of Moss in the page.
+      - name: View tests
+        run: |
+          nix develop --command bash -c "npm run test:e2e"
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: e2e-results
+          path: e2e/__results__

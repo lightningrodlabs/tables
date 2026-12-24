@@ -12,7 +12,7 @@
   export let agentPubKey: AgentPubKey
   export let size = 32
   export let namePosition = "row"
-  export let nameColor = "rgba(86, 94, 109, 1.0)"
+  export let nameColor = "var(--sl-color-neutral-700, rgba(86, 94, 109, 1.0))"
   export let showAvatar = true
   export let showNickname = true
   export let placeholder = false

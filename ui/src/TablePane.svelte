@@ -429,7 +429,7 @@
         </div>
         {#if isDragging}
           {#each $state.rows as row}
-            <div class="data-cell" style="width:{width}px; background-color: #f0f0f0; border-right: 1px solid #462700; border-bottom: 1px solid #462700;">
+            <div class="data-cell" style="width:{width}px; background-color: var(--sl-color-neutral-100, #f0f0f0); border-right: 1px solid var(--tables-grid); border-bottom: 1px solid var(--tables-grid);">
               {row.cells[$state.columnDefs[index].id]?.value || "null"}
             </div>
           {/each}
@@ -681,19 +681,19 @@
   }
   
   .modal-content {
-    background-color: #ffecd4;
+    background-color: var(--sl-color-neutral-0, #ffecd4);
     position: static;
     left: 0;
     margin: 15% auto;
     padding: 20px;
-    border: 1px solid #888;
+    border: 1px solid var(--sl-color-neutral-400, #888);
     width: fit-content;
     max-width: 80%;
     min-width: 300px;
   }
 
   .close {
-    color: #aaa;
+    color: var(--sl-color-neutral-500, #aaa);
     /* float: right; */
     font-size: 28px;
     font-weight: bold;
@@ -701,7 +701,7 @@
 
   .close:hover,
   .close:focus {
-    color: black;
+    color: var(--sl-color-neutral-900, black);
     text-decoration: none;
     cursor: pointer;
   }
@@ -712,7 +712,7 @@
   .header-actions-cell {
     width: 22px;
     cursor: pointer;
-    border-right: 1px solid #462700;
+    border-right: 1px solid var(--tables-grid);
   }
 
   .header-action-placeholder {
@@ -744,7 +744,7 @@
   .row-actions-cell {
     width: 72px;
     cursor: pointer;
-    border-right: 1px solid #462700;
+    border-right: 1px solid var(--tables-grid);
     display: flex;
   }
 
@@ -756,7 +756,7 @@
   .add-row-wrapper {
     margin-left: 81px;
     cursor: pointer;
-    background: #b9b9b9;
+    background: var(--sl-color-neutral-200, #b9b9b9);
     display: flex;
     width: fit-content;
     justify-content: center;
@@ -766,24 +766,24 @@
   }
 
   .add-row-wrapper:hover {
-    background: #ababab;
+    background: var(--sl-color-neutral-200, #ababab);
   }
 
   .add-summary-row-wrapper {
     margin-left: 81px;
     cursor: pointer;
-    background: #b9b9b9;
+    background: var(--sl-color-neutral-200, #b9b9b9);
     display: flex;
     width: fit-content;
     justify-content: center;
-    border: 2px solid rgb(97, 97, 97);
+    border: 2px solid var(--sl-color-neutral-400, rgb(97, 97, 97));
     border-top: 0;
     border-left-width: 1px;
     border-bottom-width: 1px;
   }
 
   .add-summary-row-wrapper:hover {
-    background: #ababab;
+    background: var(--sl-color-neutral-200, #ababab);
   }
 
   .summary-row-label-main {
@@ -796,9 +796,9 @@
   }
   .header-cell {
     font-weight: bold;
-    color: black;
-    background-color: #ededed;
-    border-top: 1px solid #462700;
+    color: var(--sl-color-neutral-900, black);
+    background-color: var(--sl-color-neutral-50, #ededed);
+    border-top: 1px solid var(--tables-grid);
     display: flex;
   }
 
@@ -813,7 +813,7 @@
   }
 
   .header-caret:hover {
-    color: #555;
+    color: var(--sl-color-neutral-700, #555);
   }
 
   .header-row {
@@ -852,7 +852,7 @@
   .summary-row {
     display: flex;
     width: fit-content;
-    border-right: 1px solid #462700;
+    border-right: 1px solid var(--tables-grid);
   }
 
   .summary-row .remove-summary-row {
@@ -866,24 +866,24 @@
   .data-cell, .header-cell {
     padding-right: 2px;
     padding-left: 2px;
-    border-right: 1px solid #462700;
-    border-bottom: 1px solid #462700;
+    border-right: 1px solid var(--tables-grid);
+    border-bottom: 1px solid var(--tables-grid);
     overflow: hidden;
     text-overflow: ellipsis;
   }
 
   .header-cell {
-    background-color: #c2c2c2;
+    background-color: var(--sl-color-neutral-200, #c2c2c2);
   }
 
   .data-cell {
-    background-color: #ffffff;
-    color: #1a1a1a;
+    background-color: var(--sl-color-neutral-0, #ffffff);
+    color: var(--sl-color-neutral-900, #1a1a1a);
     transition: background-color 0.15s ease;
   }
 
   .data-cell:hover {
-    background-color: #ffffff;
+    background-color: var(--sl-color-neutral-0, #ffffff);
   }
 
   .board {
@@ -906,7 +906,7 @@
        it. Fills whatever box it is given now. */
     flex: 1 1 auto;
     max-height: 100%;
-    border-bottom: 1px solid #a1a1a1;
+    border-bottom: 1px solid var(--sl-color-neutral-300, #a1a1a1);
   }
   .top-bar {
     /* box-shadow: 0px 2px 8px rgba(0, 0, 0, 0.15); */
@@ -920,7 +920,8 @@
     flex-direction: row;
     align-items: center;
     justify-content: space-between;
-    background: rgb(105, 105, 105);
+    /* The main toolbar's 55% black, made opaque over the theme surface: the bar is sticky. */
+    background: color-mix(in srgb, black 58%, var(--sl-color-neutral-0, #fff));
     /* padding: 10px 15px; */
     border-radius: 0;
     position: sticky;
@@ -983,7 +984,7 @@
     width: auto;
     font-size: 18px;
     font-weight: bold;
-    color: rgba(86, 92, 108, 1.0);
+    color: var(--sl-color-neutral-700, rgba(86, 92, 108, 1.0));
   }
 
   .board-button.settings::part(label) {
@@ -1005,8 +1006,8 @@
   .board-button {
     width: 30px;
     height: 30px;
-    background: #dbdbdbdb;
-    border: 1px solid rgba(35, 32, 74, 0.1);
+    background: var(--sl-color-neutral-100, #dbdbdbdb);
+    border: 1px solid var(--sl-color-neutral-200, rgba(35, 32, 74, 0.1));
     box-shadow: 0px 4px 4px rgba(66, 66, 66, 0.1);
     border-radius: 5px;
     padding: 5px 10px;
@@ -1062,7 +1063,7 @@
     border-radius: 50%;
     /* border: 1px solid #f2bb78;
     background-color: #e6a85d;     */
-    border: 1px solid #dbdbdbdb;
+    border: 1px solid var(--sl-color-neutral-200, #dbdbdbdb);
     transition: all .25s ease;
   }
 
@@ -1073,7 +1074,7 @@
     display: none !important;
   }
   .feed {
-    border: solid 2px black;
+    border: solid 2px var(--sl-color-neutral-400, black);
     border-radius: 5px;
     position: absolute;
     top: 50px;
@@ -1097,15 +1098,15 @@
     flex-direction: column;
     max-height: 88vh;
     overflow: auto;
-    border-top: solid 1px gray;
+    border-top: solid 1px var(--sl-color-neutral-400, gray);
     padding-top: 5px;
   }
   .feed-item {
     padding: 4px;
     border-radius: 5px;
     margin-bottom: 5px;
-    border: solid 1px rgb(255, 255, 255);
-    background-color: rgba(199, 199, 199, 0.1);
+    border: solid 1px var(--sl-color-neutral-200, rgb(255, 255, 255));
+    background-color: color-mix(in srgb, var(--sl-color-neutral-500) 10%, transparent);
   }
   .idle {
     opacity: 0.5;
@@ -1138,8 +1139,8 @@
   }
 
   .expand-button, .trash-button {
-    background-color:#c2c2c2; 
-    color:#3c3c3c; 
+    background-color:var(--sl-color-neutral-200, #c2c2c2); 
+    color:var(--sl-color-neutral-900, #3c3c3c); 
     font-weight: bold; 
     display:flex; 
     align-items: center; 
@@ -1161,7 +1162,7 @@
 
   .add-column-button {
     /* background-color:#c2c2c2;  */
-    color:#3c3c3c; 
+    color:var(--sl-color-neutral-900, #3c3c3c); 
     font-weight: bold; 
     display:flex; 
     align-items: center; 
@@ -1174,12 +1175,12 @@
   }
 
   .add-column-button:hover {
-    background-color:rgb(210, 210, 210);
+    background-color:var(--sl-color-neutral-100, rgb(210, 210, 210));
   }
 
   .add-summary-row-button {
-    background-color:#c2c2c2; 
-    color:#424242; 
+    background-color:var(--sl-color-neutral-200, #c2c2c2); 
+    color:var(--sl-color-neutral-900, #424242); 
     font-weight: bold; 
     display:flex; 
     align-items: center; 
@@ -1192,6 +1193,6 @@
   }
 
   .add-summary-row-button:hover {
-    background-color:rgb(210, 210, 210);
+    background-color:var(--sl-color-neutral-100, rgb(210, 210, 210));
   }
 </style>

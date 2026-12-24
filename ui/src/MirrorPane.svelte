@@ -672,7 +672,7 @@
 
   iframe {
     border: none;
-    background-color: white;
+    background-color: var(--sl-color-neutral-0, white);
   }
   iframe > html {
     height: fit-content;
@@ -687,21 +687,21 @@
     left: 0; 
     right: 0; 
     /* bottom: 0;  */
-    background-color: red 
+    background-color: var(--sl-color-danger-600, red) 
   }
   .second-row iframe {display: block; width: 100%; height: 100%; border: none;}
 
   .mirror-button {
     background: transparent;
     border: none;
-    color: #000;
+    color: var(--sl-color-neutral-900, #000);
     cursor: pointer;
     padding: 0 12px;
     margin: 0;
   }
 
   .mirror-button:hover {
-    background: rgb(167, 167, 167);
+    background: var(--sl-color-neutral-200, rgb(167, 167, 167));
   }
 
   .split-wrapper {
@@ -716,7 +716,7 @@
     min-width: 300px;
     height: 100%;
     overflow-y: auto;
-    background: #f5f5f5;
+    background: var(--sl-color-neutral-50, #f5f5f5);
     padding: 20px;
     box-sizing: border-box;
   }
@@ -726,7 +726,7 @@
     height: 100%;
     overflow: hidden;
     position: relative;
-    background: white;
+    background: var(--sl-color-neutral-0, white);
   }
 
   .split-right iframe {
@@ -759,14 +759,14 @@
     padding: 12px;
     font-size: 18px;
     font-weight: bold;
-    border: 2px solid #ddd;
+    border: 2px solid var(--sl-color-neutral-200, #ddd);
     border-radius: 4px;
-    background: white;
+    background: var(--sl-color-neutral-0, white);
   }
 
   .variables-section h3, .code-section h3 {
     margin: 0 0 10px 0;
-    color: #333;
+    color: var(--sl-color-neutral-900, #333);
     font-size: 16px;
   }
 
@@ -775,8 +775,8 @@
     flex-direction: column;
     gap: 8px;
     padding: 12px;
-    background: white;
-    border: 1px solid #ddd;
+    background: var(--sl-color-neutral-0, white);
+    border: 1px solid var(--sl-color-neutral-200, #ddd);
     border-radius: 4px;
     margin-bottom: 10px;
   }
@@ -784,7 +784,7 @@
   .var-name {
     flex: 1;
     padding: 8px;
-    border: 1px solid #ddd;
+    border: 1px solid var(--sl-color-neutral-200, #ddd);
     border-radius: 4px;
   }
 
@@ -805,11 +805,11 @@
   }
 
   .btn-assign:hover {
-    background: #aeaeae;
+    background: var(--sl-color-neutral-200, #aeaeae);
   }
 
   .btn-remove {
-    background: #f44336;
+    background: var(--sl-color-danger-600, #f44336);
     color: white;
     border: none;
     padding: 8px 12px;
@@ -819,7 +819,7 @@
   }
 
   .btn-remove:hover {
-    background: #d32f2f;
+    background: var(--sl-color-danger-600, #d32f2f);
   }
 
   .var-source {
@@ -827,18 +827,18 @@
     align-items: center;
     gap: 6px;
     padding: 6px 8px;
-    background: #f0f4ff;
-    border: 1px solid #d0d9f0;
+    background: var(--sl-color-primary-100, #f0f4ff);
+    border: 1px solid var(--sl-color-neutral-200, #d0d9f0);
     border-radius: 4px;
     font-size: 11px;
-    color: #555;
+    color: var(--sl-color-neutral-700, #555);
     cursor: pointer;
     transition: all 0.2s ease;
   }
 
   .var-source:hover {
-    background: #e3ecff;
-    border-color: #5c85d6;
+    background: var(--sl-color-primary-100, #e3ecff);
+    border-color: var(--sl-color-primary-600, #5c85d6);
     transform: translateY(-1px);
     box-shadow: 0 2px 4px rgba(63, 81, 181, 0.2);
   }
@@ -849,13 +849,13 @@
 
   .source-label {
     font-weight: 500;
-    color: #3f51b5;
+    color: var(--sl-color-primary-600, #3f51b5);
   }
 
   .var-preview {
     padding: 8px;
-    background: #f9f9f9;
-    border: 1px solid #e0e0e0;
+    background: var(--sl-color-neutral-0, #f9f9f9);
+    border: 1px solid var(--sl-color-neutral-200, #e0e0e0);
     border-radius: 4px;
     font-size: 12px;
     font-family: monospace;
@@ -866,23 +866,23 @@
   }
 
   .var-preview:hover {
-    background: #e8f5e9;
-    border-color: #4caf50;
+    background: color-mix(in srgb, var(--sl-color-success-600) 15%, transparent);
+    border-color: var(--sl-color-success-600, #4caf50);
   }
 
   .var-preview.copied {
-    background: #c8e6c9;
-    border-color: #4caf50;
+    background: color-mix(in srgb, var(--sl-color-success-600) 15%, transparent);
+    border-color: var(--sl-color-success-600, #4caf50);
   }
 
   .copied-indicator {
-    color: #2e7d32;
+    color: var(--sl-color-success-600, #2e7d32);
     font-weight: bold;
     font-family: sans-serif;
   }
 
   .btn-add-var {
-    background: #4caf50;
+    background: var(--sl-color-success-600, #4caf50);
     width: 100%;
     color: white;
     border: none;
@@ -894,7 +894,7 @@
   }
 
   .btn-add-var:hover {
-    background: #45a049;
+    background: var(--sl-color-success-600, #45a049);
   }
 
   .code-section {
@@ -937,7 +937,7 @@
   .ace-editor {
     width: 100%;
     height: 400px;
-    border: 2px solid #ddd;
+    border: 2px solid var(--sl-color-neutral-200, #ddd);
     border-radius: 4px;
   }
 
@@ -959,7 +959,7 @@
   }
 
   .modal-content {
-    background: white;
+    background: var(--sl-color-neutral-0, white);
     padding: 24px;
     border-radius: 8px;
     max-width: 500px;
@@ -970,7 +970,7 @@
 
   .modal-content h3 {
     margin: 0 0 20px 0;
-    color: #333;
+    color: var(--sl-color-neutral-900, #333);
   }
 
   .picker-section {
@@ -981,13 +981,13 @@
     display: block;
     margin-bottom: 8px;
     font-weight: 500;
-    color: #555;
+    color: var(--sl-color-neutral-700, #555);
   }
 
   .picker-section select {
     width: 100%;
     padding: 8px;
-    border: 1px solid #ddd;
+    border: 1px solid var(--sl-color-neutral-200, #ddd);
     border-radius: 4px;
     font-size: 14px;
   }
@@ -1014,7 +1014,7 @@
   }
 
   .btn-confirm {
-    background: #4caf50;
+    background: var(--sl-color-success-600, #4caf50);
     color: white;
     border: none;
     padding: 10px 20px;
@@ -1024,12 +1024,12 @@
   }
 
   .btn-confirm:hover {
-    background: #45a049;
+    background: var(--sl-color-success-600, #45a049);
   }
   
   iframe {
     border: none;
-    background-color: white;
+    background-color: var(--sl-color-neutral-0, white);
   }
   iframe > html {
     height: fit-content;
@@ -1044,20 +1044,20 @@
     left: 0; 
     right: 0; 
     /* bottom: 0;  */
-    background-color: red 
+    background-color: var(--sl-color-danger-600, red) 
   }
   .second-row iframe {display: block; width: 100%; height: 100%; border: none;}
 
   .mirror-button {
     background: transparent;
     border: none;
-    color: #000;
+    color: var(--sl-color-neutral-900, #000);
     cursor: pointer;
     padding: 0 12px;
     margin: 0;
   }
 
   .mirror-button:hover {
-    background: rgb(167, 167, 167);
+    background: var(--sl-color-neutral-200, rgb(167, 167, 167));
   }
 </style>

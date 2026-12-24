@@ -224,7 +224,7 @@
         width: 100%;
         height: 50px;
         background: #243076;
-        border: 1px solid #4A559D;
+        border: 1px solid var(--sl-color-primary-600, #4A559D);
         margin-top: 5px;
         color: #fff;
         display: flex;

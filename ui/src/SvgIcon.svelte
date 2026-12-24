@@ -17,7 +17,7 @@
     $:styleStr = `${size ? "width:"+size:""};`
 </script>
 
-<div class="icon" style={style}><img width={size} src={iconStr()}/></div>
+<div class="icon" style={style}><img width={size} src={iconStr()} class:themed={!color}/></div>
 
 <style>
     .icon {
@@ -25,5 +25,10 @@
     }
     .icon img {
         vertical-align: middle;
+    }
+    /* An icon without a color is drawn black, and an <img> cannot take the
+       text color. When Moss draws the tool dark, turn those icons light. */
+    :global(html.sl-theme-dark) .icon img.themed {
+        filter: invert(1) hue-rotate(180deg);
     }
 </style>

@@ -30,7 +30,8 @@ export function feedTimes(feed: Record<string, unknown> | undefined): Array<numb
 
 /**
  * When a table last changed, in milliseconds since the Unix epoch.
- * `tipTime` is the time of the workspace's tip commit, the last saved change.
+ * `tipTime` is the time of the workspace's tip commit, the last saved change, or of the
+ * document itself when it has no commit yet.
  * Without it, the newest feed entry or the newest v1 uuid of a row, column or
  * query (when it was made) is the best guess.
  */
@@ -44,7 +45,7 @@ export function tableLastModified(state: BoardState, tipTime?: number): number |
   );
 }
 
-/** When a view last changed, in milliseconds since the Unix epoch: its tip commit or newest feed entry. */
+/** When a view last changed, in milliseconds since the Unix epoch: its last save or newest feed entry. */
 export function viewLastModified(state: MirrorState, tipTime?: number): number | undefined {
   return latest(tipTime, ...feedTimes(state.feed));
 }

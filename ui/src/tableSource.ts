@@ -1,7 +1,7 @@
 import { type AppClient, type EntryHash, LazyHoloHashMap } from '@holochain/client';
 import { type AsyncReadable, alwaysSubscribed, asyncDerived, joinAsync, pipe, sliceAndJoin, toPromise } from '@holochain-open-dev/stores';
 import type { EntryRecord } from '@holochain-open-dev/utils';
-import { type Commit, SynClient, SynStore, WorkspaceStore } from '@holochain-syn/core';
+import { type DocumentStore, SynClient, SynStore, WorkspaceStore } from '@holochain-syn/core';
 import { BoardType } from './boardList';
 import { MirrorType } from './mirrorList';
 import type { TablesStore } from './store';
@@ -14,16 +14,24 @@ export interface ItemSource {
     allItems(): Promise<Array<SearchableItem<EntryHash>>>
 }
 
-/** The time of a tip commit in milliseconds. EntryRecord converts it from microseconds. */
-function tipTime(tip: EntryRecord<Commit> | undefined): number | undefined {
-    return tip?.action?.header?.timestamp
+/**
+ * The record of a document's last save: the tip commit, or the document itself for a
+ * new table or view, which has no commit until someone changes it.
+ */
+function lastSave(document: DocumentStore<any, any>, workspace: WorkspaceStore<any, any>): AsyncReadable<EntryRecord<unknown>> {
+    return pipe(workspace.tip, (tip): any => tip ?? document.record)
 }
 
-async function readTip(workspace: { tip: AsyncReadable<EntryRecord<Commit> | undefined> }): Promise<number | undefined> {
+/** The time of a record in milliseconds. EntryRecord converts it from microseconds. */
+function saveTime(save: EntryRecord<unknown> | undefined): number | undefined {
+    return save?.action?.header?.timestamp
+}
+
+async function readSaveTime(item: { document: DocumentStore<any, any>, workspace: WorkspaceStore<any, any> }): Promise<number | undefined> {
     try {
-        return tipTime(await toPromise(workspace.tip))
+        return saveTime(await toPromise(lastSave(item.document, item.workspace)))
     } catch (e) {
-        console.warn('Could not read the tip of a document', e)
+        console.warn('Could not read the last save of a document', e)
         return undefined
     }
 }
@@ -42,10 +50,10 @@ function mainSource(store: TablesStore): ItemSource {
             const [tables, views] = await toPromise(joinAsync([store.boardList.allBoards, store.mirrorList.allMirrors]))
             const items: Array<Promise<SearchableItem<EntryHash>>> = []
             for (const [hash, { board, latestState }] of tables.entries()) {
-                if (latestState) items.push(readTip(board.workspace).then(t => ({ hash, assetType: 'Table', state: latestState, tipTime: t })))
+                if (latestState) items.push(readSaveTime(board).then(t => ({ hash, assetType: 'Table', state: latestState, tipTime: t })))
             }
             for (const [hash, { mirror, latestState }] of views.entries()) {
-                if (latestState) items.push(readTip(mirror.workspace).then(t => ({ hash, assetType: 'View', state: latestState, tipTime: t })))
+                if (latestState) items.push(readSaveTime(mirror).then(t => ({ hash, assetType: 'View', state: latestState, tipTime: t })))
             }
             return Promise.all(items)
         },
@@ -60,11 +68,11 @@ function ownSource(appletClient: AppClient, roleName: string): ItemSource {
         ([a, b]) => [...Array.from(a.keys()), ...Array.from(b.keys())] as EntryHash[]))
     const tableHashes = tagged(BoardType.active, BoardType.archived)
     const viewHashes = tagged(MirrorType.active, MirrorType.archived)
-    const documents = new LazyHoloHashMap<EntryHash, AsyncReadable<[any, EntryRecord<Commit> | undefined]>>(documentHash => {
+    const documents = new LazyHoloHashMap<EntryHash, AsyncReadable<[any, EntryRecord<unknown>]>>(documentHash => {
         const docStore = synStore.documents.get(documentHash)
         return alwaysSubscribed(pipe(docStore.allWorkspaces, workspaces => {
             const workspace = new WorkspaceStore<any, any>(docStore, Array.from(workspaces.keys())[0])
-            return joinAsync([workspace.latestState, workspace.tip])
+            return joinAsync([workspace.latestState, lastSave(docStore, workspace)])
         }))
     })
     return {
@@ -75,11 +83,11 @@ function ownSource(appletClient: AppClient, roleName: string): ItemSource {
                 toPromise(sliceAndJoin(documents, vHashes, { errors: 'filter_out' })),
             ])
             const items: Array<SearchableItem<EntryHash>> = []
-            for (const [hash, [state, tip]] of tables.entries()) {
-                if (state) items.push({ hash, assetType: 'Table', state, tipTime: tipTime(tip) })
+            for (const [hash, [state, save]] of tables.entries()) {
+                if (state) items.push({ hash, assetType: 'Table', state, tipTime: saveTime(save) })
             }
-            for (const [hash, [state, tip]] of views.entries()) {
-                if (state) items.push({ hash, assetType: 'View', state, tipTime: tipTime(tip) })
+            for (const [hash, [state, save]] of views.entries()) {
+                if (state) items.push({ hash, assetType: 'View', state, tipTime: saveTime(save) })
             }
             return items
         },

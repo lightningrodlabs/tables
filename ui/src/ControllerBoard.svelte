@@ -63,7 +63,7 @@
     display: flex;
     flex-direction: column;
     min-height: 0;
-    background-color: #fff;
+    background-color: var(--sl-color-neutral-0, #fff);
     /* 100% of .flex-scrollable-container (inset: 0), not of the viewport, and
        no padding-bottom: under the global border-box that came out of the
        content box as a dead strip under the table. */
@@ -72,7 +72,7 @@
   }
 
   .wrapper {
-    background-color: #fff;
+    background-color: var(--sl-color-neutral-0, #fff);
     /* .wrapper sits between .app and .workspace and was a plain block, so the
        flex chain died here and nothing below it could fill. */
     display: flex;

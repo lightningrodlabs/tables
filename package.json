@@ -3,7 +3,8 @@
   "private": true,
   "workspaces": [
     "ui",
-    "tests"
+    "tests",
+    "e2e"
   ],
   "scripts": {
     "start": "AGENTS=2 npm run network",
@@ -16,6 +17,7 @@
     "network": "hc s clean && npm run build:happ && UI_PORT=8888 concurrently \"npm start -w ui\" \"npm run launch:happ\"",
     "launch:happ": "env -u ELECTRON_RUN_AS_NODE hc-spin -n $AGENTS --ui-port $UI_PORT workdir/tables.happ",
     "test": "npm run build:zomes && hc app pack workdir --recursive && npm t -w tests",
+    "test:e2e": "npm run build:happ && npm t -w e2e",
     "package": "rm -rf ui/dist ui/dist.zip && npm run build:happ && npm run package -w ui && hc web-app pack workdir --recursive && npm run weave-hash",
     "start:happ": "echo \"starting with admin $VITE_ADMIN_PORT\" && RUST_LOG=warn echo \"pass\" | hc s -f=$VITE_ADMIN_PORT --piped generate workdir/tables.happ --run=$VITE_APP_PORT -a tables network -b \"http://127.0.0.1:$BOOTSTRAP_PORT\" quic \"http://127.0.0.1:$BOOTSTRAP_PORT/relay\"",
     "build:happ": "npm run build:zomes && hc app pack workdir --recursive",
@@ -27,7 +29,7 @@
     "release:webhapp": "APP_VER=$(node -p \"require('./ui/package.json').version\") && git tag v$APP_VER && git push origin v$APP_VER"
   },
   "devDependencies": {
-    "@theweave/cli": "^0.16.0-rc.14",
+    "@theweave/cli": "^0.16.0-rc.17",
     "@holochain/hc-spin": "^0.700.1-rc.0",
     "bestzip": "^2.2.0",
     "concurrently": "^6.2.1",

@@ -81,7 +81,7 @@
       }
       .board {
           border-radius: 5px;
-          border: 2px solid rgba(49, 74, 177, .25);
+          border: 2px solid color-mix(in srgb, var(--sl-color-primary-600) 25%, transparent);
           font-size: 90%;
           font-weight: bold;
           padding: 2px 5px;
@@ -126,7 +126,7 @@
         margin: 5px;
         transition: all .25s ease;
         border: 1px solid;
-        background: linear-gradient(180deg, rgba(255, 255, 255, 1) 0%, rgb(200 221 237) 100%);
+        background: linear-gradient(180deg, var(--sl-color-neutral-0, #fff) 0%, var(--sl-color-primary-100, rgb(200 221 237)) 100%);
         position: relative;
         display: flex;
         align-items: center;
@@ -135,7 +135,7 @@
 
       .boards {
         position: absolute;
-        background-color: #fff;
+        background-color: var(--sl-color-neutral-0, #fff);
         top: 55px;
         left: 0;
         padding: 5px 10px 10px 10px;

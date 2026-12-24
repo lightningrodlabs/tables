@@ -1,0 +1,14 @@
+{
+  "name": "e2e",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "playwright test"
+  },
+  "devDependencies": {
+    "@holochain-open-dev/tryorama": "^0.21.0",
+    "@holochain/client": "^0.21.1",
+    "@playwright/test": "1.64.1",
+    "typescript": "^5.9.3"
+  }
+}

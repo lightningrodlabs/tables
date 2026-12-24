@@ -22,10 +22,10 @@
 		background-color: rgb(221, 143, 40);
 	}
 	.secondary{
-		color:black;
+		color:var(--sl-color-neutral-900, black);
 	}
 	.danger {
-		color:red;
+		color:var(--sl-color-danger-600, red);
 	}
 	.sm {
 		font-size:1em;
