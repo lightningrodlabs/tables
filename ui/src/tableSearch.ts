@@ -10,7 +10,7 @@ import { tableLastModified, viewLastModified } from './tableTimes';
 
 export type AssetType = 'Table' | 'View';
 
-/** A table or view: its hash, its latest state, and the time of its tip commit in milliseconds. */
+/** A table or view: its hash, its latest state, and the time of its last save in milliseconds. */
 export type SearchableItem<H> =
   | { hash: H, assetType: 'Table', state: BoardState, tipTime?: number }
   | { hash: H, assetType: 'View', state: MirrorState, tipTime?: number };
